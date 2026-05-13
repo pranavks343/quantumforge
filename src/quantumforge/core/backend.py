@@ -58,6 +58,10 @@ class StatevectorBackend(Backend):
 
 
 class RuntimeBackend(Backend):
+
+    
+
+    
     def __init__(self, backend_name: str):
        
         from qiskit_ibm_runtime import QiskitRuntimeService
@@ -65,6 +69,12 @@ class RuntimeBackend(Backend):
         self._backend = self._service.backend(backend_name)
         self._name = backend_name
 
+
+    @property
+    def qiskit_backend(self):
+        return self._backend
+    
+    
     @property
     def info(self) -> BackendInfo:
         return BackendInfo(
