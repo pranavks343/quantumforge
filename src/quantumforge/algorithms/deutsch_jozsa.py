@@ -1,12 +1,8 @@
-# initialization
-import numpy as np
-
-# importing Qiskit
-from qiskit import IBMQ, Aer
-from qiskit.providers.ibmq import least_busy
-from qiskit import QuantumCircuit, transpile
-
+from qiskit import QuantumCircuit
 from quantumforge.core.backend import Backend
+from quantumforge.core.primitives import run_sampler
+
+
 
 def build_dj_circuit(oracle: QuantumCircuit, n: int) -> QuantumCircuit :
 
@@ -49,13 +45,13 @@ def make_balanced_oracle(n:int,secret:int)->QuantumCircuit:
 
 
 def run_dj(oracle: QuantumCircuit, n: int, backend: Backend) -> str:
-    from dj_circuit import build_dj_circuit  
-
     qc = build_dj_circuit(oracle, n)
-    counts = run_sampler(qc, backend, shots=1024)
-    return max(counts, key=counts.get)
+    result = run_sampler(qc, backend, shots=1024)
+    return max(result.counts, key=result.counts.get)
 
-
+def is_constant(measurement: str) -> bool:
+    """All-zeros ⇒ constant. Anything else ⇒ balanced."""
+    return set(measurement) == {"0"}
 
 
 
