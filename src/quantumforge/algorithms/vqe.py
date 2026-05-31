@@ -1,3 +1,4 @@
+#Variational Quantum Eigensolver (VQE) implementation for the H₂ molecule using a hardware-efficient ansatz and COBYLA optimization.
 from __future__ import annotations
 
 import numpy as np
