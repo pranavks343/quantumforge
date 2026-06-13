@@ -34,8 +34,7 @@ def make_marked_oracle(n: int, marked: int) -> QuantumCircuit:
 def make_diffuser(n: int) -> QuantumCircuit:
     """Grover diffuser: reflection about the uniform superposition."""
     qc = QuantumCircuit(n, name="Diffuser")
-
-    qc.h(range(n))
+#Here, the phase of the marked state is already negative. By making that again negative, we are making that into a higher phase that is a positive phase. This is the reflection about the mean step. The diffuser is a reflection about the mean, and the oracle is a reflection about the marked state. By applying both, we are effectively rotating the state vector towards the marked state in the Hilbert space.
     qc.x(range(n))
 
     if n == 1:

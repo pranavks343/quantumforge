@@ -88,3 +88,63 @@ def run_qpe(
     best = max(counts, key=counts.get)
     phase = int(best[::-1], 2) / (2 ** n_ancilla)
     return phase
+
+
+
+
+
+
+def main() -> None:
+    """
+    Demo run for QPE using the T gate.
+
+    T|1⟩ = e^(iπ/4)|1⟩
+          = e^(2πi * 1/8)|1⟩
+
+    So the expected phase is φ = 1/8 = 0.125.
+    With 3 ancilla qubits, QPE should estimate it exactly as 0.001₂.
+    """
+
+    # 1. Number of precision qubits
+    n_ancilla = 3
+
+    # 2. Unitarty whose phase we want to estimate
+    unitary = make_t_gate_unitary()
+
+    # 3. Prepare eigenvector |1⟩ because T gate has phase 1/8 on |1⟩
+    eigenvector_prep = QuantumCircuit(1, name="prepare_|1>")
+    eigenvector_prep.x(0)
+
+    # 4. Choose backend
+    # Change this line if your Backend class uses a different constructor.
+    backend = Backend()
+
+    # 5. Build circuit
+    qc = build_qpe_circuit(
+        unitary=unitary,
+        n_ancilla=n_ancilla,
+        eigenvector_prep=eigenvector_prep,
+    )
+
+    print("\nQPE Circuit:")
+    print(qc.draw(output="text"))
+
+    # 6. Run QPE
+    estimated_phase = run_qpe(
+        unitary=unitary,
+        eigenvector_prep=eigenvector_prep,
+        n_ancilla=n_ancilla,
+        backend=backend,
+    )
+
+    expected_phase = 1 / 8
+
+    print("\nQPE Result")
+    print("-" * 40)
+    print(f"Expected phase  : {expected_phase}")
+    print(f"Estimated phase : {estimated_phase}")
+    print(f"Error           : {abs(expected_phase - estimated_phase)}")
+
+
+if __name__ == "__main__":
+    main()

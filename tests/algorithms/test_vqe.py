@@ -35,7 +35,7 @@ def test_vqe_convergence_decreasing():
     ansatz, params = hardware_efficient_ansatz(n_qubits=2, n_layers=2)
     sv = Backend.get("statevector")
     
-    _, _, history = run_vqe(
+    _, _, history = run_vqe( 
         hamiltonian=H2_HAMILTONIAN_2Q,
         ansatz=ansatz,
         parameter_list=params,

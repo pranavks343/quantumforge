@@ -1,7 +1,6 @@
-# General
 import numpy as np
 
-# Qiskit imports
+
 from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter
 from qiskit.quantum_info import SparsePauliOp

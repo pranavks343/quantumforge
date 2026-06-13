@@ -29,6 +29,12 @@ def build_dj_circuit(oracle: QuantumCircuit, n: int) -> QuantumCircuit :
 
 def make_constant_oracle(n: int, value: int) -> QuantumCircuit:
     assert value in (0, 1), "Value must be 0 or 1"
+
+
+    """ value = 0 means f(x)=0 for all inputs
+       value = 1 means f(x)=1 for all inputs """
+    
+    
     qc = QuantumCircuit(n + 1, name=f"constant_{value}")
     if value == 1:
         qc.x(n)
@@ -54,7 +60,35 @@ def is_constant(measurement: str) -> bool:
     return set(measurement) == {"0"}
 
 
+#test :-
 
+
+# uv run python -c "
+# from quantumforge.core.backend import Backend
+# from quantumforge.algorithms.deutsch_jozsa import (
+#     make_constant_oracle, make_balanced_oracle, run_dj, is_constant,
+# )
+
+# sv = Backend.get('statevector')
+# n = 3
+
+# # Constant-0 oracle -> all zeros -> constant
+# r0 = run_dj(make_constant_oracle(n, 0), n, sv)
+# print(f'constant-0: {r0}  is_constant={is_constant(r0)}')
+# assert r0 == '000' and is_constant(r0)
+
+# # Constant-1 oracle -> still all zeros -> constant
+# r1 = run_dj(make_constant_oracle(n, 1), n, sv)
+# print(f'constant-1: {r1}  is_constant={is_constant(r1)}')
+# assert r1 == '000' and is_constant(r1)
+
+# # Balanced oracle (secret=0b101) -> non-zero -> balanced (returns the secret)
+# rb = run_dj(make_balanced_oracle(n, 0b101), n, sv)
+# print(f'balanced:   {rb}  is_constant={is_constant(rb)}')
+# assert rb != '000' and not is_constant(rb)
+
+# print('DJ smoke test passed.')
+# "
 
 
 
