@@ -13,12 +13,20 @@ def uccsd_h2_ansatz() -> tuple[QuantumCircuit, list[Parameter]]:
     single double-excitation block used in the tapered 2-qubit H₂ mapping.
     """
     theta = Parameter("θ")
-    qc = QuantumCircuit(2) 
+    qc = QuantumCircuit(2)
 
     # Hartree-Fock reference state for the tapered H₂ problem.
     qc.x(0)
 
-    # Minimal double-excitation block.
+    # Minimal UCCSD excitation mixer:
+# Start from Hartree-Fock |01⟩.
+# First CNOT maps |01⟩ → |11⟩ so the rotation can act on the excitation path.
+# RY(θ) creates a superposition, not a direct flip:
+#     |11⟩ → cos(θ/2)|11⟩ - sin(θ/2)|10⟩
+# Second CNOT maps the state back to the molecular basis:
+#     |11⟩ → |01⟩ and |10⟩ stays |10⟩
+# Final state ≈ cos(θ/2)|01⟩ - sin(θ/2)|10⟩.
+# So θ controls how much excited configuration is mixed with Hartree-Fock.
     qc.cx(0, 1)
     qc.ry(theta, 0)
     qc.cx(0, 1)
