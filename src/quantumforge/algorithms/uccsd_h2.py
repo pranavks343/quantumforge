@@ -7,7 +7,7 @@ from qiskit.circuit import Parameter
 
 
 def uccsd_h2_ansatz() -> tuple[QuantumCircuit, list[Parameter]]:
-    """Build the minimal H₂ UCCSD ansatz on 2 qubits.
+    """Build the minimal H₂ UCCSD ansatz on 2 qubits
 
     The circuit prepares the Hartree-Fock reference state |01⟩ and applies the
     single double-excitation block used in the tapered 2-qubit H₂ mapping.
