@@ -1,5 +1,7 @@
 from qiskit.quantum_info import SparsePauliOp
 
+from quantumforge.core.primitives import run_estimator
+
 def h2_operator_pool() -> list[SparsePauliOp]:
     """Anti-Hermitian excitation generators for H2 (2-qubit tapered).
 
@@ -29,7 +31,6 @@ def h2_operator_pool() -> list[SparsePauliOp]:
 
 
 
-
 def operator_gradient(
     operator: SparsePauliOp,
     current_ansatz: QuantumCircuit,
@@ -38,8 +39,22 @@ def operator_gradient(
     hamiltonian: SparsePauliOp,
     backend: Backend,
 ) -> float:
-    """Gradient of energy w.r.t. adding `operator`: ⟨[H, A]⟩ at current state.
-    
-    Compute the commutator [H, A] = HA - AH as a SparsePauliOp, then measure
-    its expectation value on the current state.
-    """
+    """Compute ADAPT-VQE gradient |< [H, A] >|."""
+
+    # Prepare the current variational state |ψ⟩
+    bound_circuit = current_ansatz.assign_parameters(
+        dict(zip(parameter_list, current_params))
+    )
+
+    # Build the commutator [H, A] = HA - AH
+    commutator = (hamiltonian @ operator - operator @ hamiltonian).simplify()
+
+    # Zero gradient if the commutator vanishes
+    if len(commutator.paulis) == 0:
+        return 0.0
+
+    # Measure <ψ|[H,A]|ψ>
+    expectation_value = run_estimator(bound_circuit, commutator, backend)
+
+    # ADAPT-VQE ranks operators by gradient magnitude
+    return abs(expectation_value)
