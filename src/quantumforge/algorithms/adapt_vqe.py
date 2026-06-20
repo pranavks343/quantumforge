@@ -1,6 +1,9 @@
 from qiskit.quantum_info import SparsePauliOp
-
+from qiskit.circuit import QuantumCircuit,Parameter
 from quantumforge.core.primitives import run_estimator
+from qiskit.providers import Backend
+from typing import List
+import numpy as np
 
 def h2_operator_pool() -> list[SparsePauliOp]:
     """Anti-Hermitian excitation generators for H2 (2-qubit tapered).
